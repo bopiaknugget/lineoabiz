@@ -1,0 +1,171 @@
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Node / Package Managers
+# =========================
+node_modules/
+.npm/
+.pnpm-store/
+.pnp/
+.pnp.js
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# =========================
+# Build / Cache
+# =========================
+.next/
+out/
+dist/
+build/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# Turbopack / Turbo
+.turbo/
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# keep template
+!.env.example
+
+# secret files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# LINE / OAuth secrets dump
+secrets/
+credentials/
+*.secret.json
+
+# =========================
+# Database
+# =========================
+*.sqlite
+*.sqlite3
+*.db
+
+# Prisma local artifacts
+prisma/dev.db
+prisma/*.db
+
+# migrations:
+# ถ้าใช้ Prisma migrations จริง "อย่า ignore"
+# prisma/migrations/
+
+# =========================
+# Redis / Queue temp
+# =========================
+dump.rdb
+redis-data/
+
+# =========================
+# Testing
+# =========================
+playwright-report/
+test-results/
+coverage-final.json
+
+# snapshots
+__snapshots__/
+
+# =========================
+# Uploads / Runtime storage
+# =========================
+uploads/
+tmp/
+temp/
+storage/
+public/uploads/
+
+# =========================
+# Generated reports
+# =========================
+reports/generated/
+reports/tmp/
+
+# keep report template
+!reports/README.md
+
+# =========================
+# Codex / AI workspace
+# =========================
+.codex/
+.codex-cache/
+.codex-temp/
+.codex-artifacts/
+
+# scratch prompts / temp output
+scratch/
+tmp-prompts/
+*.prompt.tmp.md
+
+# =========================
+# Obsidian
+# =========================
+.obsidian/workspace.json
+.obsidian/workspaces.json
+.obsidian/cache/
+.obsidian/plugins/
+
+# optional:
+# ถ้าคุณอยาก sync plugin config ข้ามเครื่อง
+# comment 3 บรรทัดด้านบนออก
+
+# do not ignore actual notes
+# *.md  <-- ห้าม ignore
+
+# =========================
+# Validation / Local QA output
+# =========================
+validate/output/
+validate/tmp/
+
+# keep validation templates
+!validate/checklist.md
+!validate/file-manifest.md
+!validate/report.md
+
+# =========================
+# Docker
+# =========================
+.docker/
+docker-data/
+*.pid
+
+# =========================
+# Misc
+# =========================
+*.bak
+*.backup
+*.old
+*.orig
+*.rej

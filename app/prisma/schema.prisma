@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Business {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lineChannels  LineChannel[]
+  customers     Customer[]
+  conversations Conversation[]
+  bookings      Booking[]
+}
+
+model LineChannel {
+  id                 String   @id @default(cuid())
+  businessId         String
+  channelId          String?
+  channelName        String?
+  channelSecret      String
+  channelAccessToken String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id])
+
+  @@index([businessId])
+}
+
+model Customer {
+  id          String   @id @default(cuid())
+  businessId  String
+  lineUserId  String
+  displayName String?
+  pictureUrl  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  business      Business @relation(fields: [businessId], references: [id])
+  conversations Conversation[]
+  bookings      Booking[]
+
+  @@unique([businessId, lineUserId])
+  @@index([businessId])
+}
+
+model Conversation {
+  id            String   @id @default(cuid())
+  businessId    String
+  customerId    String
+  status        String   @default("open")
+  lastMessageAt DateTime?
+  aiSummary     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  business         Business @relation(fields: [businessId], references: [id])
+  customer         Customer @relation(fields: [customerId], references: [id])
+  messages         Message[]
+  suggestedReplies SuggestedReply[]
+
+  @@index([businessId])
+  @@index([customerId])
+}
+
+model Message {
+  id             String   @id @default(cuid())
+  businessId     String
+  conversationId String
+  lineMessageId  String?
+  direction      String
+  messageType    String
+  text           String?
+  rawPayload     Json?
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+
+  @@index([businessId])
+  @@index([conversationId])
+  @@index([lineMessageId])
+}
+
+model SuggestedReply {
+  id             String   @id @default(cuid())
+  businessId     String
+  conversationId String
+  content        String
+  confidence     Float?
+  status         String   @default("draft")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+
+  @@index([businessId])
+  @@index([conversationId])
+}
+
+model Booking {
+  id         String   @id @default(cuid())
+  businessId String
+  customerId String
+  title      String
+  startTime  DateTime
+  endTime    DateTime?
+  status     String   @default("scheduled")
+  note       String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id])
+  customer Customer @relation(fields: [customerId], references: [id])
+
+  @@index([businessId])
+  @@index([customerId])
+}
+
+model WebhookEvent {
+  id          String   @id @default(cuid())
+  businessId  String?
+  eventHash   String   @unique
+  source      String   @default("line")
+  rawPayload  Json
+  processedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([businessId])
+}

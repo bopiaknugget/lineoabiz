@@ -1,0 +1,35 @@
+{
+  "name": "line-oa-revenue-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@line/bot-sdk": "^10.0.0",
+    "@prisma/client": "^6.0.0",
+    "date-fns": "^4.0.0",
+    "next": "latest",
+    "pino": "^9.0.0",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "prisma": "^6.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "latest",
+    "vitest": "^2.0.0"
+  }
+}
